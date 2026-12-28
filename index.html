@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>순서대로 기억해 누르기</title>
+<meta name="description" content="빛나는 색깔 버튼의 순서를 기억해 그대로 눌러 보는 어르신 두뇌 운동">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔴</text></svg>">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--c:#6d28d9;--c2:#ede9fe;--ink:#1f2a44}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-size:20px;line-height:1.5;color:var(--ink);background:linear-gradient(160deg,#f5f3ff,#fdf2f8 55%,#ede9fe)}
+.wrap{min-height:100dvh;max-width:560px;margin:0 auto;padding:14px 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-weight:900;font-size:30px;letter-spacing:-.02em}
+.logo span{color:var(--c)}
+.iconbtn{border:3px solid #fff;background:#fff;border-radius:999px;width:64px;height:64px;font-size:28px;box-shadow:0 4px 14px #1f2a4422;cursor:pointer;flex:none}
+.card{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#ffffffee;border:3px solid #fff;border-radius:28px;box-shadow:0 18px 40px #1f2a4426;padding:20px 16px;margin-top:12px}
+.emoji{font-size:72px;line-height:1.1;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+h1{font-size:42px;margin:10px 0 8px;letter-spacing:-.03em;line-height:1.2}
+.sub{font-size:23px;color:#334155;line-height:1.55;margin:0 0 16px;font-weight:700}
+.best{display:inline-block;background:var(--c2);color:var(--ink);font-weight:900;font-size:21px;border-radius:999px;padding:12px 20px;margin:0 4px 16px}
+.bigbtn{border:0;border-radius:22px;background:linear-gradient(135deg,#8b5cf6,var(--c));color:#fff;font-size:32px;font-weight:900;padding:20px;min-height:76px;box-shadow:0 8px 0 #1f2a4433;cursor:pointer;width:100%}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 4px 0 #1f2a4433}
+.subbtn{border:3px solid #c4b5fd;border-radius:22px;background:#fff;color:var(--ink);font-size:27px;font-weight:900;padding:18px;min-height:72px;cursor:pointer;width:100%;margin-top:12px}
+.how{margin:16px 0 0;color:#334155;font-size:21px;font-weight:800;line-height:1.6}
+.hidden{display:none!important}
+.speedlabel{font-size:24px;font-weight:900;margin:0 0 10px}
+.speeds{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.speed{border:4px solid #ddd6fe;border-radius:20px;background:#fff;color:var(--ink);font-size:27px;font-weight:900;padding:18px 8px;min-height:88px;cursor:pointer;line-height:1.3}
+.speed small{display:block;font-size:20px;color:#475569;font-weight:800}
+.speed.on{border-color:var(--c);background:var(--c2);box-shadow:0 6px 0 #1f2a4422}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.stat{background:#f5f3ff;border:2px solid #ddd6fe;border-radius:16px;padding:8px 4px;text-align:center}
+.stat b{display:block;font-size:32px;line-height:1.15}
+.stat small{color:#334155;font-size:20px;font-weight:900}
+.status{font-size:32px;font-weight:900;line-height:1.3;min-height:84px;display:flex;align-items:center;justify-content:center;word-break:keep-all;padding:6px 2px}
+.dots{font-size:30px;letter-spacing:8px;min-height:44px;line-height:1.3}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 14px}
+.pad{border:5px solid #ffffff;border-radius:28px;min-height:150px;cursor:pointer;color:#fff;font-weight:900;box-shadow:0 8px 0 #1f2a4433;padding:14px 6px;line-height:1.2;transition:transform .12s,filter .12s}
+.pad .num{display:block;font-size:56px;line-height:1.1}
+.pad .name{display:block;font-size:25px}
+.pad0{background:#c62828}.pad1{background:#1565c0}.pad2{background:#f9a825;color:#1f2a44}.pad3{background:#2e7d32}
+.pad.flash{filter:brightness(1.45) saturate(1.3);transform:scale(1.06);outline:6px solid #1f2a44;outline-offset:2px}
+.pad:active{transform:scale(.97)}
+.pad:disabled{cursor:default}
+.replay{border:3px solid #c4b5fd;border-radius:20px;background:#fff;color:var(--ink);font-size:26px;font-weight:900;padding:16px;min-height:68px;cursor:pointer;width:100%}
+.replay:disabled{opacity:.45}
+.feedback{min-height:68px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:28px;font-weight:900;line-height:1.3;padding:8px 2px 0;word-break:keep-all}
+.feedback.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.8)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+.wrongbox{background:#fdf2f8;border:3px dashed #f9a8d4;border-radius:24px;padding:20px 16px;margin-top:6px}
+.wrongbox p{font-size:26px;font-weight:900;line-height:1.45;margin:0 0 16px;word-break:keep-all}
+.stars{font-size:56px;letter-spacing:6px;line-height:1.2}
+.stamp{display:inline-block;border:5px solid #dc2626;color:#dc2626;border-radius:16px;font-size:30px;font-weight:900;padding:8px 22px;transform:rotate(-6deg);margin:10px 0;animation:stampin .5s ease}
+@keyframes stampin{0%{transform:rotate(-6deg) scale(2.2);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}
+.resultscore{font-size:56px;font-weight:900;color:var(--c);margin:6px 0;line-height:1.2}
+.disclaimer{text-align:center;font-size:20px;font-weight:700;color:#334155;padding:14px 6px 2px;margin:0;word-break:keep-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">순서대로 <span>기억하기</span></div><button class="iconbtn" id="soundBtn" aria-label="소리 켜기 끄기">🔊</button></header>
+
+<section class="card" id="home">
+<div>
+<div class="emoji">🔴🔵</div>
+<h1>순서대로<br>기억해 누르기</h1>
+<p class="sub">빛나는 버튼의 순서를 잘 보고,<br>똑같은 순서로 눌러 보세요.</p>
+<div><span class="best" id="todayHome">오늘 0번 했어요</span><span class="best" id="bestHome">최고 별 0개</span></div>
+<p class="speedlabel">보여 주는 속도</p>
+<div class="speeds">
+<button class="speed on" id="speedSlow" aria-pressed="true">🐢 천천히<small>여유 있게 보기</small></button>
+<button class="speed" id="speedNormal" aria-pressed="false">🐇 보통<small>조금 빠르게 보기</small></button>
+</div>
+<button class="bigbtn" id="startBtn">▶ 시작하기</button>
+<p class="how">2개부터 시작해 한 개씩 길어져요.<br>8개까지 맞히면 완성! 틀려도 괜찮아요. 😊</p>
+</div>
+</section>
+
+<section class="card hidden" id="game" style="justify-content:flex-start">
+<div class="stats">
+<div class="stat"><small>단계</small><b id="stage">2개</b></div>
+<div class="stat"><small>맞힌 단계</small><b id="cleared">0</b></div>
+<div class="stat"><small>점수</small><b id="score">0</b></div>
+</div>
+<div class="status" id="status" aria-live="polite">잘 보세요 👀</div>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="pads" id="pads"></div>
+<button class="replay" id="replayBtn">👀 순서 다시 보기</button>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="wrongbox hidden" id="wrongBox">
+<p id="wrongText">괜찮아요! 순서가 조금 달랐어요. 🌷<br>같은 순서를 다시 보고 도전해 보실까요?</p>
+<button class="bigbtn" id="retryBtn">↻ 다시 도전하기</button>
+<button class="subbtn" id="quitBtn">그만하고 결과 보기</button>
+</div>
+</section>
+
+<section class="card hidden" id="result">
+<div>
+<div class="stars" id="stars">⭐⭐⭐</div>
+<h1 id="resultTitle">참 잘하셨어요!</h1>
+<div><span class="stamp">참 잘했어요</span></div>
+<div class="resultscore" id="finalScore">0점</div>
+<p class="sub" id="resultSub"></p>
+<button class="bigbtn" id="againBtn">↻ 다시 하기</button>
+<button class="subbtn" id="homeBtn">처음으로</button>
+</div>
+</section>
+
+<p class="disclaimer">본 앱은 즐거운 여가·두뇌 활동용이며 의료·진단·치료 목적이 아닙니다.</p>
+</div>
+<script>
+"use strict";
+const PADS=[
+ {name:"빨강",shape:"●",freq:392},
+ {name:"파랑",shape:"▲",freq:523},
+ {name:"노랑",shape:"■",freq:659},
+ {name:"초록",shape:"★",freq:784}
+];
+const START_LEN=2, GOAL_LEN=8, KEY_TODAY="simon-today", KEY_BEST="simon-best-stars";
+let speed="slow",sequence=[],inputPos=0,cleared=0,score=0,phase="idle",sound=true,audio=null,timers=[];
+const $=id=>document.getElementById(id);
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function todayCount(){try{const v=JSON.parse(localStorage.getItem(KEY_TODAY)||"{}");return v.date===todayStr()?(v.count||0):0}catch(e){return 0}}
+function bestStars(){return +localStorage.getItem(KEY_BEST)||0}
+function showHome(){$("todayHome").textContent="오늘 "+todayCount()+"번 했어요";$("bestHome").textContent="최고 별 "+bestStars()+"개"}
+showHome();
+function beep(f,d,type,v){if(!sound)return;d=d||.25;type=type||"sine";v=v||.18;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+function chime(){[784,1047,1319].forEach((f,i)=>setTimeout(()=>beep(f,.45,"triangle",.22),i*110))}
+function gentle(){beep(330,.3,"sine",.1);setTimeout(()=>beep(262,.35,"sine",.08),150)}
+$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"🔊":"🔇";if(sound)beep(880)};
+function setSpeed(s){
+  speed=s;
+  $("speedSlow").classList.toggle("on",s==="slow");
+  $("speedNormal").classList.toggle("on",s==="normal");
+  $("speedSlow").setAttribute("aria-pressed",String(s==="slow"));
+  $("speedNormal").setAttribute("aria-pressed",String(s==="normal"));
+  beep(s==="slow"?523:784,.15,"triangle",.15);
+}
+$("speedSlow").onclick=()=>setSpeed("slow");
+$("speedNormal").onclick=()=>setSpeed("normal");
+/* 큰 색깔·번호·소리 버튼 4개 만들기 */
+PADS.forEach((p,i)=>{
+  const btn=document.createElement("button");
+  btn.className="pad pad"+i;
+  btn.setAttribute("aria-label",(i+1)+"번 "+p.name+" 버튼");
+  const num=document.createElement("span");num.className="num";num.textContent=p.shape+" "+(i+1);
+  const name=document.createElement("span");name.className="name";name.textContent=p.name;
+  btn.appendChild(num);btn.appendChild(name);
+  btn.onclick=()=>pressPad(i);
+  $("pads").appendChild(btn);
+});
+function padBtn(i){return $("pads").children[i]}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function flash(i,ms){
+  const btn=padBtn(i);btn.classList.add("flash");
+  beep(PADS[i].freq,Math.max(ms/1000-.05,.15),"triangle",.22);
+  later(()=>btn.classList.remove("flash"),ms);
+}
+function setFeedback(msg){const fb=$("feedback");fb.textContent=msg;fb.classList.remove("pop");void fb.offsetWidth;fb.classList.add("pop")}
+function updateStats(){
+  $("stage").textContent=sequence.length+"개";
+  $("cleared").textContent=cleared;
+  $("score").textContent=score;
+  $("dots").textContent=sequence.map((_,i)=>i<inputPos?"🟢":"⚪").join("");
+}
+function playSequence(){
+  clearTimers();phase="watch";inputPos=0;
+  $("wrongBox").classList.add("hidden");
+  $("replayBtn").disabled=true;
+  $("status").textContent="잘 보세요 👀 순서가 빛나요";
+  $("feedback").textContent="";
+  updateStats();
+  const onMs=speed==="slow"?750:500, gapMs=speed==="slow"?380:240;
+  sequence.forEach((pad,i)=>{later(()=>flash(pad,onMs),700+i*(onMs+gapMs))});
+  later(()=>{
+    phase="input";
+    $("replayBtn").disabled=false;
+    $("status").textContent="이제 똑같은 순서로 눌러 보세요 👆";
+    updateStats();
+  },700+sequence.length*(onMs+gapMs));
+}
+function pressPad(i){
+  if(phase!=="input")return;
+  flash(i,320);
+  if(i===sequence[inputPos]){
+    inputPos++;updateStats();
+    if(inputPos>=sequence.length){
+      phase="done";cleared++;score+=sequence.length*10;
+      updateStats();
+      if(sequence.length>=GOAL_LEN){
+        setFeedback("와! "+GOAL_LEN+"개 순서를 모두 맞히셨어요! 🎉");
+        chime();later(finish,1600);
+      }else{
+        const praises=["정말 잘하셨어요! 🎉","대단한 기억력이세요! ⭐","멋져요! 한 개 더 길어져요 👏","훌륭하십니다! 🌸"];
+        setFeedback(praises[Math.floor(Math.random()*praises.length)]);
+        chime();
+        sequence.push(Math.floor(Math.random()*4));
+        later(playSequence,1700);
+      }
+    }
+  }else{
+    phase="wrong";gentle();
+    $("status").textContent="괜찮아요, 천천히 해요 🌷";
+    $("feedback").textContent="";
+    $("wrongText").textContent="괜찮아요! 순서가 조금 달랐어요. 🌷 같은 순서를 다시 보고 도전해 보실까요?";
+    $("wrongBox").classList.remove("hidden");
+    $("replayBtn").disabled=true;
+  }
+}
+$("replayBtn").onclick=()=>{if(phase==="input")playSequence()};
+$("retryBtn").onclick=()=>{setFeedback("좋아요! 다시 잘 보세요 😊");playSequence()};
+$("quitBtn").onclick=()=>finish();
+function start(){
+  clearTimers();
+  sequence=[];for(let i=0;i<START_LEN;i++)sequence.push(Math.floor(Math.random()*4));
+  cleared=0;score=0;inputPos=0;
+  $("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
+  beep(880,.15,"triangle",.2);
+  playSequence();
+}
+function finish(){
+  clearTimers();phase="idle";
+  $("game").classList.add("hidden");$("result").classList.remove("hidden");
+  const bestLen=START_LEN+cleared-1; /* 마지막으로 맞힌 순서 길이(못 맞혔으면 1) */
+  const stars=cleared>=GOAL_LEN-START_LEN+1?3:cleared>=4?2:1;
+  const count=todayCount()+1;
+  localStorage.setItem(KEY_TODAY,JSON.stringify({date:todayStr(),count:count}));
+  if(stars>bestStars())localStorage.setItem(KEY_BEST,String(stars));
+  showHome();
+  $("stars").textContent="⭐".repeat(stars)+"☆".repeat(3-stars);
+  $("resultTitle").textContent=stars===3?"기억력 박사님이세요!":cleared>0?"정말 잘하셨어요!":"끝까지 해내셨어요!";
+  $("finalScore").textContent=score+"점";
+  $("resultSub").textContent=(cleared>0?"가장 길게 "+Math.max(bestLen,START_LEN)+"개 순서를 맞히셨어요. ":"")+"오늘 "+count+"번 하셨고, 최고 별은 "+bestStars()+"개예요. 🌸";
+  [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.3,"triangle",.2),i*150));
+}
+$("startBtn").onclick=start;$("againBtn").onclick=start;
+$("homeBtn").onclick=()=>{$("result").classList.add("hidden");$("home").classList.remove("hidden");showHome()};
+</script>
+</body>
+</html>
